@@ -1,0 +1,398 @@
+[
+  {
+    "type": "upgrade",
+    "class_name": "upgrade_clip_size",
+    "name": "Extended Magazine",
+    "description": {},
+    "tooltip_sections": [
+      {
+        "section_type": "innate",
+        "section_attributes": [
+          {
+            "properties": [
+              "BaseAttackDamagePercent"
+            ],
+            "elevated_properties": [
+              "BonusClipSizePercent"
+            ]
+          }
+        ]
+      }
+    ],
+    "is_active_item": false,
+    "shopable": true,
+    "cost": 800,
+    "properties": {
+      "AbilityCooldown": {
+        "value": "0",
+        "disable_value": "0",
+        "label": "Cooldown",
+        "postfix": "s",
+        "postvalue_label": "Cooldown"
+      },
+      "BonusClipSizePercent": {
+        "value": "30",
+        "prefix": "{s:sign}",
+        "label": "Max Ammo",
+        "postfix": "%",
+        "postvalue_label": "Max Ammo",
+        "tooltip_section": "innate"
+      },
+      "BaseAttackDamagePercent": {
+        "value": "8",
+        "prefix": "{s:sign}",
+        "label": "Weapon Damage",
+        "postfix": "%",
+        "postvalue_label": "Weapon Damage",
+        "tooltip_section": "innate"
+      }
+    }
+  },
+  {
+    "type": "upgrade",
+    "class_name": "upgrade_targeted_silence",
+    "name": "Silence Wave",
+    "description": {
+      "desc": "Launch an expanding projectile which <span class=\"highlight\">Silences</span> enemies for a short duration and deals impact damage. <br><br><span class=\"diminish\">Silence does not interrupt channeling abilities.</span>"
+    },
+    "tooltip_sections": [
+      {
+        "section_type": "innate",
+        "section_attributes": [
+          {
+            "properties": [
+              "BonusHealth"
+            ],
+            "elevated_properties": []
+          }
+        ]
+      },
+      {
+        "section_type": "active",
+        "section_attributes": [
+          {
+            "loc_string": "Launch an expanding projectile which <span class=\"highlight\">Silences</span> enemies for a short duration and deals impact damage. <br><br><span class=\"diminish\">Silence does not interrupt channeling abilities.</span>",
+            "properties": [
+              "AbilityCastRange",
+              "AbilityCooldown"
+            ],
+            "important_properties": [
+              "StatusEffectEMP",
+              "Damage"
+            ],
+            "important_properties_with_icon": [
+              {
+                "name": "StatusEffectEMP",
+                "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/condition_silence.svg",
+                "localized_name": "Silenced"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "is_active_item": true,
+    "shopable": true,
+    "cost": 3200,
+    "properties": {
+      "AbilityCooldown": {
+        "value": 42.0,
+        "disable_value": "0",
+        "label": "Cooldown",
+        "postfix": "s",
+        "postvalue_label": "Cooldown",
+        "tooltip_section": "active"
+      },
+      "AbilityCastRange": {
+        "value": "40m",
+        "label": "Cast Range",
+        "postfix": "m",
+        "postvalue_label": "Cast Range",
+        "tooltip_section": "active"
+      },
+      "BonusHealth": {
+        "value": "90",
+        "prefix": "{s:sign}",
+        "label": "Bonus Health",
+        "postvalue_label": "Bonus Health",
+        "tooltip_section": "innate"
+      },
+      "Damage": {
+        "value": "75",
+        "label": "Damage",
+        "postvalue_label": "Damage",
+        "tooltip_section": "active"
+      }
+    }
+  },
+  {
+    "type": "upgrade",
+    "class_name": "upgrade_vampire",
+    "name": "Bullet Lifesteal",
+    "description": {},
+    "tooltip_sections": [
+      {
+        "section_type": "innate",
+        "section_attributes": [
+          {
+            "properties": [
+              "BonusHealth",
+              "BaseAttackDamagePercent"
+            ],
+            "elevated_properties": [
+              "BulletLifestealPercent"
+            ]
+          }
+        ]
+      }
+    ],
+    "is_active_item": false,
+    "shopable": true,
+    "cost": 1600,
+    "properties": {
+      "AbilityCooldown": {
+        "value": "0",
+        "disable_value": "0",
+        "label": "Cooldown",
+        "postfix": "s",
+        "postvalue_label": "Cooldown"
+      },
+      "BulletLifestealPercent": {
+        "value": "15",
+        "prefix": "{s:sign}",
+        "label": "Bullet Lifesteal",
+        "postfix": "%",
+        "postvalue_label": "Bullet Lifesteal",
+        "tooltip_section": "innate"
+      },
+      "BonusHealth": {
+        "value": "90",
+        "prefix": "{s:sign}",
+        "label": "Bonus Health",
+        "postvalue_label": "Bonus Health",
+        "tooltip_section": "innate"
+      },
+      "BaseAttackDamagePercent": {
+        "value": "10",
+        "prefix": "{s:sign}",
+        "label": "Weapon Damage",
+        "postfix": "%",
+        "postvalue_label": "Weapon Damage",
+        "tooltip_section": "innate"
+      }
+    }
+  },
+  {
+    "type": "upgrade",
+    "class_name": "upgrade_mystic_reverb",
+    "name": "Mystic Reverb",
+    "description": {},
+    "tooltip_sections": [
+      {
+        "section_type": "innate",
+        "section_attributes": [
+          {
+            "properties": [
+              "AbilityLifestealPercentHero"
+            ],
+            "elevated_properties": []
+          }
+        ]
+      },
+      {
+        "section_type": "passive",
+        "section_attributes": [
+          {
+            "loc_string": "Imbue an ability with <span class=\"highlight\">Lifesteal</span> and to apply <span class=\"highlight\">slow</span> on a hit target and deal an <span class=\"highlight\">additional percentage of the damage dealt</span> to enemies around the target after a short delay.",
+            "properties": [
+              "Radius",
+              "DelayDuration",
+              "AbilityCooldown"
+            ],
+            "important_properties": [
+              "TechDamagePercent",
+              "ImbueAbilityLifesteal",
+              "MovementSpeedSlow"
+            ]
+          }
+        ]
+      }
+    ],
+    "is_active_item": false,
+    "shopable": true,
+    "cost": 6400,
+    "properties": {
+      "AbilityCooldown": {
+        "value": 6.25,
+        "disable_value": "0",
+        "label": "Cooldown",
+        "postfix": "s",
+        "postvalue_label": "Cooldown",
+        "tooltip_section": "passive"
+      },
+      "TechDamagePercent": {
+        "value": "50",
+        "label": "Damage",
+        "postfix": "%",
+        "postvalue_label": "Damage",
+        "tooltip_section": "passive"
+      },
+      "DelayDuration": {
+        "value": "3",
+        "label": "Delay Duration",
+        "postfix": "s",
+        "postvalue_label": "Delay Duration",
+        "tooltip_section": "passive"
+      },
+      "Radius": {
+        "value": "16m",
+        "label": "Radius",
+        "postfix": "m",
+        "postvalue_label": "Radius",
+        "tooltip_section": "passive"
+      },
+      "AbilityLifestealPercentHero": {
+        "value": "8",
+        "prefix": "{s:sign}",
+        "label": "Spirit Lifesteal",
+        "postfix": "%",
+        "postvalue_label": "Spirit Lifesteal",
+        "tooltip_section": "innate"
+      },
+      "ImbueAbilityLifesteal": {
+        "value": "22",
+        "prefix": "{s:sign}",
+        "label": "Imbued Lifesteal",
+        "postfix": "%",
+        "postvalue_label": "Imbued Lifesteal",
+        "tooltip_section": "passive"
+      },
+      "MovementSpeedSlow": {
+        "value": "32",
+        "prefix": "-",
+        "label": "Move Speed",
+        "postfix": "%",
+        "postvalue_label": "Move Speed",
+        "tooltip_section": "passive"
+      }
+    }
+  },
+  {
+    "type": "upgrade",
+    "class_name": "upgrade_surging_power",
+    "name": "Vampiric Burst",
+    "description": {
+      "active": "Grants <span class=\"highlight\">Lifesteal</span>, <span class=\"highlight\">Fire Rate</span>, and <span class=\"highlight\">Ammo</span>. This added Ammo is not limited by your max magazine size."
+    },
+    "component_items": [
+      "upgrade_vampire"
+    ],
+    "tooltip_sections": [
+      {
+        "section_type": "innate",
+        "section_attributes": [
+          {
+            "properties": [
+              "BulletLifestealPercent",
+              "BulletResist",
+              "BonusHealth",
+              "BaseAttackDamagePercent"
+            ],
+            "elevated_properties": []
+          }
+        ]
+      },
+      {
+        "section_type": "active",
+        "section_attributes": [
+          {
+            "loc_string": "Grants <span class=\"highlight\">Lifesteal</span>, <span class=\"highlight\">Fire Rate</span>, and <span class=\"highlight\">Ammo</span>. This added Ammo is not limited by your max magazine size.",
+            "properties": [
+              "ActiveReloadPercent",
+              "AbilityCooldown",
+              "AbilityDuration"
+            ],
+            "important_properties": [
+              "ActiveBonusLifesteal",
+              "ActiveBonusFireRate"
+            ]
+          }
+        ]
+      }
+    ],
+    "is_active_item": true,
+    "shopable": true,
+    "cost": 6400,
+    "properties": {
+      "AbilityCooldown": {
+        "value": 30.0,
+        "disable_value": "0",
+        "label": "Cooldown",
+        "postfix": "s",
+        "postvalue_label": "Cooldown",
+        "tooltip_section": "active"
+      },
+      "AbilityDuration": {
+        "value": "5",
+        "disable_value": "0",
+        "label": "Duration",
+        "postfix": "s",
+        "postvalue_label": "Duration",
+        "tooltip_section": "active"
+      },
+      "ActiveBonusFireRate": {
+        "value": "34",
+        "label": "Fire Rate",
+        "postfix": "%",
+        "postvalue_label": "Fire Rate",
+        "tooltip_section": "active"
+      },
+      "ActiveBonusLifesteal": {
+        "value": "75",
+        "label": "Bullet Lifesteal",
+        "postfix": "%",
+        "postvalue_label": "Bullet Lifesteal",
+        "tooltip_section": "active"
+      },
+      "BonusHealth": {
+        "value": "100",
+        "prefix": "{s:sign}",
+        "label": "Bonus Health",
+        "postvalue_label": "Bonus Health",
+        "tooltip_section": "innate"
+      },
+      "ActiveReloadPercent": {
+        "value": "75",
+        "prefix": "+",
+        "label": "Ammo",
+        "postfix": "%",
+        "postvalue_label": "Ammo",
+        "tooltip_section": "active"
+      },
+      "BulletResist": {
+        "value": "10",
+        "prefix": "{s:sign}",
+        "label": "Bullet Resist",
+        "postfix": "%",
+        "postvalue_label": "Bullet Resist",
+        "tooltip_section": "innate"
+      },
+      "BulletLifestealPercent": {
+        "value": "15",
+        "prefix": "{s:sign}",
+        "label": "Bullet Lifesteal",
+        "postfix": "%",
+        "postvalue_label": "Bullet Lifesteal",
+        "tooltip_section": "innate"
+      },
+      "BaseAttackDamagePercent": {
+        "value": "10",
+        "prefix": "{s:sign}",
+        "label": "Weapon Damage",
+        "postfix": "%",
+        "postvalue_label": "Weapon Damage",
+        "tooltip_section": "innate"
+      }
+    }
+  }
+]

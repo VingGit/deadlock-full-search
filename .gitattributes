@@ -1,0 +1,7 @@
+# Preserve exact game-file byte encoding and line endings across platforms.
+*.txt -text
+*.json -text
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.bat text eol=crlf

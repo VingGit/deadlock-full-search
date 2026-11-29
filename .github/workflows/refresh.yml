@@ -1,0 +1,37 @@
+name: Weekly search data refresh
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: weekly-search-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate code and current snapshot
+        run: python -m unittest discover -s tests -v
+      - name: Download and regenerate
+        run: python searchmod.py refresh
+      - name: Validate refreshed snapshot
+        run: python -m unittest discover -s tests -v
+      - name: Commit only when data changed
+        run: |
+          git add -- data/ dist/
+          if git diff --cached --quiet; then
+            echo 'No changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Deadlock item search data'
+          git push origin "HEAD:$GITHUB_REF_NAME"
