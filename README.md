@@ -19,6 +19,10 @@ The standard localization path relative to the installation directory is:
 game/citadel/resource/localization/citadel_gc_mod_names/citadel_gc_mod_names_english.txt
 ```
 
+### Linux
+
+With Python 3.10+ installed, close the game and run `python3 searchmod.py setup`, then `python3 searchmod.py install`. Setup suggests the usual Steam location; for a different Steam library or Flatpak installation, paste the actual Deadlock directory or localization file path when prompted. Steam's Manage → Browse local files shows the game directory.
+
 ### Manual installation (no Python)
 
 Open [`dist/citadel_gc_mod_names_english.txt`](dist/citadel_gc_mod_names_english.txt). Use the raw/download file option on GitHub (not the displayed HTML). Close the game, rename the original to `citadel_gc_mod_names_english_backup.txt`, then copy the downloaded replacement to the same folder using the original filename. Do not overwrite an existing backup. This replaces the whole localization file, so use only when the file matches your game version. The scripted installation is safer for newer game versions or other localization mods.
@@ -35,6 +39,20 @@ Repeated installs use the saved baseline rather than appending more text. If Ste
 
 To uninstall, double-click `restore.bat` or run `py -3 searchmod.py restore`. The backup is retained. If the file has been independently changed, the script refuses to overwrite it; Steam's Verify integrity option can recover the current official version. Do not restore an outdated backup after a game update without checking it.
 
+### Optional login updater
+
+Automatic updates are **off by default**. After setup, enable the per-user **Deadlock Full Search updater** with:
+
+```powershell
+py -3 searchmod.py startup --enable
+```
+
+On Linux, use `python3` instead of `py -3`. To disable it, use the same command with `--disable`; `--run` performs one update immediately for troubleshooting. A Git checkout with a configured upstream branch, Git, and an existing configured game file are required. No Steam launch options or system-wide tasks are modified.
+
+At login, the updater runs `git pull --ff-only` and then runs the newly pulled installer. It refuses to pull if the repository has tracked or untracked changes, and refuses to install if Deadlock is running. A failed pull, non-fast-forward update, missing credentials or changed game file stops the update without overriding the installer's backup safeguards. Git authentication prompts are disabled. The result and errors are written to `startup.log` in the repository; Windows shows a console on failure, and Linux attempts a desktop notification if `notify-send` is available. If the updater fails, resolve the reported problem and run it manually again while the game is closed.
+
+Windows uses the current user's Startup folder; Linux uses the XDG autostart directory and requires a desktop environment that honors it. The entry points to this checkout and Python executable, so disable it before moving the checkout or changing interpreters, then enable it again. Disabling only removes an unmodified entry belonging to this installation. Restoring the original localization does not disable login updates; disable them separately first.
+
 ## Development
 
 ```powershell
@@ -44,7 +62,7 @@ py -3 searchmod.py install --dry-run
 py -3 -m unittest discover -s tests -v
 ```
 
-On Linux/macOS, substitute `python3` for `py -3`. `refresh` modifies repository snapshots only; it does not install anything in the game. It retrieves both sources, validates the response, compares API records by content (not a timestamp or an assumed version field), and leaves unchanged files alone. No separate dependency installation is needed.
+On Linux/macOS, substitute `python3` for `py -3`. `refresh` modifies repository snapshots only; it does not install anything in the game. It retrieves the API and both localization sources, validates the response, compares API records by content (not a timestamp or an assumed version field), and leaves unchanged files alone. No separate dependency installation is needed.
 
 ## GitHub automation
 
@@ -54,17 +72,20 @@ Push the entire folder, including `.github`, to the default branch of a new GitH
 
 - [`data/all items.json`](data/all%20items.json): complete API snapshot supplied for the initial build (includes abilities and weapons; only upgrade records are used).
 - [`data/citadel_gc_mod_names_english.txt`](data/citadel_gc_mod_names_english.txt): baseline localization. Initial copy is the supplied file with the temporary `banana` search alias removed. Refresh downloads the current upstream baseline, not the previously generated output.
+- [`data/citadel_mods_english.txt`](data/citadel_mods_english.txt): upstream tooltip localization used for missing API descriptions and labels. Installation uses the local game's copy when available; otherwise it warns and uses this snapshot.
 - [`dist/citadel_gc_mod_names_english.txt`](dist/citadel_gc_mod_names_english.txt): ready-to-copy generated replacement.
-- [`dist/coverage.json`](dist/coverage.json): matching identifiers, unmatched search keys, shopable items with no existing `_search` entry, and unresolved property references.
+- [`dist/coverage.json`](dist/coverage.json): matching identifiers, unmatched search keys, description fallbacks, shopable items with no existing `_search` entry, and unresolved property references.
 
-Matching uses the exact internal `class_name`, never display-name guesses. The generator follows tooltip section manifests, includes localized descriptions and status labels, formats base numerical values with their signs and units, and derives reverse upgrade relationships. It skips disabled/zero properties and internal values not identified as displayable by the API. Existing unmatched keys remain unchanged. It does not create missing `_search` keys, including Street Brawl entries without them, because the game behavior for new keys has not been tested. Generic English headings are supplied by the generator. Base values are indexed; hero-dependent values, temporary effects, corrupted variants, discounts, icons and text not supplied by the API are not reconstructed. The API can lag the client, and game formatting may differ in edge cases. No exact renderer parity is claimed.
+Matching uses the exact internal `class_name`, never display-name guesses. Every existing `upgrade_*_search` entry is considered, including unreleased, disabled and Street Brawl items. The generator follows tooltip section manifests, includes localized descriptions and status labels, formats base numerical values with their signs and units, and derives reverse upgrade relationships. It skips disabled/zero properties and internal values not identified as displayable by the API. When an API item is missing, a matching tooltip description provides partial search text; unresolved values are reported rather than invented. If neither source has usable data, the existing entry is left unchanged and reported. It never creates missing `_search` keys. Generic English headings are supplied by the generator. Base values are indexed; hero-dependent values, temporary effects, corrupted variants, discounts, icons and text not supplied by the API are not reconstructed. The API can lag the client, and game formatting may differ in edge cases. No exact renderer parity is claimed.
 
-Initial snapshot: 782 API records, 250 upgrade records; 172 existing item search entries expanded, 2 unmatched (`upgrade_stackingdamageproc`, `upgrade_building_buster`), 17 shopable records lacking search keys. The missing entries may be due to differing game versions or game modes. The report lists them explicitly. The output was tested offline against the supplied snapshot, not inside the game or on a live Actions runner.
+Initial snapshot: 782 API records, 250 upgrade records; 172 API-backed search entries expanded, two unmatched entries with partial description fallbacks, and 17 shopable records lacking search keys. The report also records unresolved tooltip properties. The output was tested offline against the supplied snapshot, not inside the game or on a live Actions runner.
 
 ## Sources and attribution
 
 - [Deadlock API](https://api.deadlock-api.com/v1/assets/items/) — item records.
 - [SteamTracking/GameTracking-Deadlock](https://github.com/SteamTracking/GameTracking-Deadlock) — upstream localization baseline used by scheduled refreshes.
+- [Deadlock Database: Rebirth](https://deadlock.gs/items/rebirth/) — reference for the Respawn Delay label.
+- [Deadlock Project 8](https://x.com/deadlock_8/status/2117275343933317121) — data-mined Hungering Blade and Explosive Demolition.
 - [crtGhoul/deadlock-build-guide](https://github.com/crtGhoul/deadlock-build-guide/blob/main/scripts/gen-itemtooltips.py) — implementation reference for the API tooltip schema. The generator is independently implemented; the reference script is not bundled.
 
 Game assets, text and API data remain subject to their respective owners' rights and terms. Check redistribution permissions before making a repository containing these snapshots public. No license for third-party data is implied.

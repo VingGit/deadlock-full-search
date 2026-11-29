@@ -1,17 +1,24 @@
 {
   "api_upgrade_records": 250,
+  "fallback": [
+    "upgrade_stackingdamageproc",
+    "upgrade_building_buster"
+  ],
   "issues": {
+    "upgrade_building_buster": [
+      "No API item definition; tooltip values unavailable",
+      "Unresolved template: {g:citadel_inline_attribute:'BonusWeaponDamage'}",
+      "Unresolved template: {g:citadel_inline_attribute:'WeaponDamage'}"
+    ],
     "upgrade_headshot_booster2": [
       "Missing property: HeadshotBonusDamage"
-    ],
-    "upgrade_heal_on_level": [
-      "Unlabelled property: HealOnLevelHealAmount"
     ],
     "upgrade_improved_bullet_armor": [
       "Unlabelled property: HealthThreshold"
     ],
-    "upgrade_personal_rejuvenator": [
-      "Unlabelled property: RespawnDelay"
+    "upgrade_stackingdamageproc": [
+      "No API item definition; tooltip values unavailable",
+      "Unresolved template: {g:citadel_inline_attribute:'BonusWeaponDamage'}"
     ],
     "upgrade_tech_purge": [
       "Unlabelled property: HealthThreshold"

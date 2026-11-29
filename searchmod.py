@@ -17,15 +17,20 @@ ROOT = Path(__file__).resolve().parent
 NAME = 'citadel_gc_mod_names_english.txt'
 DATA = ROOT / 'data' / 'all items.json'
 BASE = ROOT / 'data' / NAME
+TOOLTIPS = ROOT / 'data' / 'citadel_mods_english.txt'
+TOOLTIP_NAME = 'citadel_mods_english.txt'
 OUT = ROOT / 'dist' / NAME
 REPORT = ROOT / 'dist' / 'coverage.json'
 CONFIG = ROOT / 'config.local.json'
 API = 'https://api.deadlock-api.com/v1/assets/items/'
 UPSTREAM = ('https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/master/'
             'game/citadel/resource/localization/citadel_gc_mod_names/' + NAME)
+UPSTREAM_TOOLTIPS = ('https://raw.githubusercontent.com/SteamTracking/GameTracking-Deadlock/master/'
+                     'game/citadel/resource/localization/citadel_mods/' + TOOLTIP_NAME)
 RELATIVE = Path('game/citadel/resource/localization/citadel_gc_mod_names') / NAME
 ENTRY = re.compile(r'^(?P<head>[ \t]*"(?P<key>[^"\r\n]+)"[ \t]+")(?P<value>(?:\\.|[^"\\\r\n])*)(?P<tail>"[ \t]*(?://[^\r\n]*)?)(?=\r?$)', re.M)
 GROUPS = ('elevated_properties', 'important_properties', 'important_properties_with_icon', 'properties')
+INLINE_LABELS = {'BonusWeaponDamage':'bonus weapon damage', 'WeaponDamage':'weapon damage'}
 
 class PlainText(HTMLParser):
     def __init__(self):
@@ -77,14 +82,14 @@ def property_text(prop):
         body = body[:-len(suffix.strip())].rstrip() + suffix
     return body
 
-def decode_localization(raw):
+def decode_localization(raw, require_search=True):
     if raw.startswith(b'\xef\xbb\xbf'): encoding = 'utf-8-sig'
     elif raw.startswith((b'\xff\xfe', b'\xfe\xff')): encoding = 'utf-16-le' if raw.startswith(b'\xff\xfe') else 'utf-16-be'
     else: encoding = 'utf-8'
     # Explicit endian encodings keep the BOM as a character, preserving it on output.
     text = raw.decode(encoding)
-    if not re.search(r'"Language"\s+"English"', text) or '"Tokens"' not in text: raise ValueError('Not an English localization file')
-    if not any(m['key'].startswith('upgrade_') and m['key'].endswith('_search') for m in ENTRY.finditer(text)):
+    if not re.search(r'"Language"\s+"English"', text, re.I) or '"Tokens"' not in text: raise ValueError('Not an English localization file')
+    if require_search and not any(m['key'].startswith('upgrade_') and m['key'].endswith('_search') for m in ENTRY.finditer(text)):
         raise ValueError('No upgrade search entries found')
     return text, encoding
 
@@ -107,7 +112,7 @@ def index_records(records):
     if not result: raise ValueError('No upgrade records in API response')
     return result
 
-def render(record, records, reverse, names):
+def render(record, records, reverse, names, tooltip_entries=None):
     parts, issues = [], []
     def add(s):
         s = clean(s)
@@ -135,6 +140,12 @@ def render(record, records, reverse, names):
         if key == 'AbilityCooldown':
             add(value); return
         labels = list(dict.fromkeys(clean(p.get(k)) for k in ('label', 'postvalue_label') if clean(p.get(k))))
+        if not labels and tooltip_entries:
+            labels = list(dict.fromkeys(clean(tooltip_entries.get((key + '_' + k).casefold()))
+                                        for k in ('label', 'postvalue_label')
+                                        if clean(tooltip_entries.get((key + '_' + k).casefold()))))
+        if not labels and record['class_name'] == 'upgrade_personal_rejuvenator' and key == 'RespawnDelay':
+            labels = ['Respawn Delay']
         if not labels:
             # Unlabelled manifest entries cannot be proven to be visible.
             if key not in status: issues.append('Unlabelled property: ' + key)
@@ -171,33 +182,57 @@ def render(record, records, reverse, names):
         if re.search(r'\{[^{}]+\}', part): issues.append('Unresolved template: ' + part)
     return ' '.join(parts), sorted(set(issues))
 
-def generate(raw, rows):
+def generate(raw, rows, tooltip_raw=None):
     text, encoding = decode_localization(raw)
     records = index_records(rows)
     entries = {m['key']: unescape(m['value']) for m in ENTRY.finditer(text)}
+    tooltip_entries = {}
+    if tooltip_raw is not None:
+        tooltip_text, _ = decode_localization(tooltip_raw, require_search=False)
+        for match in ENTRY.finditer(tooltip_text):
+            key = match['key'].casefold()
+            value = unescape(match['value'])
+            if key in tooltip_entries and tooltip_entries[key] != value:
+                raise ValueError(f'Conflicting tooltip localization key: {match["key"]}')
+            tooltip_entries[key] = value
     names = {k:v for k,v in entries.items() if not k.endswith('_search')}
     reverse = defaultdict(list)
     for key, r in sorted(records.items()):
         if r.get('shopable') and not r.get('disabled'):
             for component in r.get('component_items') or []: reverse[component].append(key)
-    report = {'api_upgrade_records':len(records), 'matched':[], 'unmatched':[], 'missing_search_keys':[], 'issues':{}}
+    report = {'api_upgrade_records':len(records), 'matched':[], 'unmatched':[], 'fallback':[],
+              'missing_search_keys':[], 'issues':{}}
     def replace(m):
         key = m['key']
         if not (key.startswith('upgrade_') and key.endswith('_search')): return m[0]
         ident = key[:-7]
+        record = records.get(ident)
         if ident not in records:
-            report['unmatched'].append(ident); return m[0]
-        extra, issues = render(records[ident], records, reverse, names)
+            report['unmatched'].append(ident)
+            desc = tooltip_entries.get((ident + '_desc').casefold())
+            if not desc: return m[0]
+            placeholders = re.findall(r'\{[^{}]+\}', desc)
+            def inline_label(match):
+                inline = re.fullmatch(r"\{g:citadel_inline_attribute:'([^']+)'\}", match[0])
+                return INLINE_LABELS.get(inline[1], '') if inline else ''
+            extra = clean(re.sub(r'\{[^{}]+\}', inline_label, desc))
+            if not extra: return m[0]
+            report['fallback'].append(ident)
+            report['issues'][ident] = ['No API item definition; tooltip values unavailable'] + [
+                'Unresolved template: ' + placeholder for placeholder in sorted(set(placeholders))]
+            return m['head'] + escape(unescape(m['value']) + ' ' + extra) + m['tail']
+        extra, issues = render(record, records, reverse, names, tooltip_entries)
         original = unescape(m['value'])
         if issues: report['issues'][ident] = issues
         report['matched'].append(ident)
-        name = clean(records[ident].get('name'))
+        name = clean(record.get('name'))
         if name and name.casefold() in original.casefold() and extra.startswith(name + ' '):
             extra = extra[len(name)+1:]
         value = original + (' ' + extra if extra else '')
         return m['head'] + escape(value) + m['tail']
     expanded = ENTRY.sub(replace,text)
-    report['missing_search_keys'] = sorted(k for k,r in records.items() if r.get('shopable') and not r.get('disabled') and k+'_search' not in entries)
+    report['missing_search_keys'] = sorted(k for k,r in records.items() if r.get('shopable') and
+                                           not r.get('disabled') and k+'_search' not in entries)
     if not report['matched']: raise ValueError('No matching item search keys')
     return expanded.encode(encoding), report
 
@@ -223,7 +258,8 @@ def download(url):
 def build(refresh=False):
     raw = download(UPSTREAM) if refresh else BASE.read_bytes()
     rows = json.loads(download(API) if refresh else DATA.read_bytes())
-    result, report = generate(raw,rows)
+    tooltip_raw = download(UPSTREAM_TOOLTIPS) if refresh else TOOLTIPS.read_bytes()
+    result, report = generate(raw,rows,tooltip_raw)
     if refresh:
         old = index_records(json.loads(DATA.read_bytes()))
         new = index_records(rows)
@@ -233,11 +269,14 @@ def build(refresh=False):
         sort_rows = lambda rs: sorted(rs, key=lambda x:(x.get('type',''),x.get('class_name',''),x.get('id',0)))
         if sort_rows(rows) != sort_rows(json.loads(DATA.read_bytes())): atomic(DATA,json_bytes(sort_rows(rows)))
         atomic(BASE,raw)
+        atomic(TOOLTIPS,tooltip_raw)
     atomic(OUT,result); atomic(REPORT,json_bytes(report))
     summary(report)
 
 def summary(report):
     print(f"Expanded {len(report['matched'])} item search keys; {len(report['unmatched'])} unmatched; {len(report['missing_search_keys'])} shopable items lack search keys.")
+    if report['issues']: print(f"Unresolved tooltip details for {len(report['issues'])} items; see coverage report when building.")
+    if report['fallback']: print('Description-only fallbacks (API data still missing):', ', '.join(report['fallback']))
     if report['unmatched']: print('Unmatched:', ', '.join(report['unmatched']))
 
 def config():
@@ -248,7 +287,10 @@ def backup_for(target): return target.with_name(target.stem+'_backup'+target.suf
 
 def setup(path=None):
     if path is None:
-        default = Path(os.environ.get('ProgramFiles(x86)',r'C:\Program Files (x86)')) / 'Steam/steamapps/common/Deadlock' / RELATIVE
+        if sys.platform.startswith('linux'):
+            default = Path.home() / '.steam/steam/steamapps/common/Deadlock' / RELATIVE
+        else:
+            default = Path(os.environ.get('ProgramFiles(x86)',r'C:\Program Files (x86)')) / 'Steam/steamapps/common/Deadlock' / RELATIVE
         path = input(f'Localization file or Deadlock installation folder [{default}]: ').strip().strip('"') or str(default)
     target = Path(path).expanduser().resolve()
     if target.is_dir(): target = target / RELATIVE
@@ -269,7 +311,13 @@ def install(dry=False, new_baseline=False):
         else: raise ValueError('File differs from backup and last installed output. If Steam replaced it with a clean file, rerun install --new-baseline; otherwise restore first.')
     elif current == OUT.read_bytes() or digest(current) == cfg.get('last_applied_sha256'):
         raise ValueError('Installed output detected but original backup missing. Restore a clean file via Steam first.')
-    result, report = generate(baseline,json.loads(DATA.read_bytes())); summary(report)
+    tooltip_path = target.parent.parent / 'citadel_mods' / TOOLTIP_NAME
+    if tooltip_path.is_file():
+        tooltip_raw = tooltip_path.read_bytes()
+    else:
+        print('Warning: local tooltip localization not found; using bundled snapshot.')
+        tooltip_raw = TOOLTIPS.read_bytes()
+    result, report = generate(baseline,json.loads(DATA.read_bytes()),tooltip_raw); summary(report)
     if dry: print('Dry run: no files changed.'); return
     if backup.exists() and backup.read_bytes() != baseline:
         old = backup.read_bytes(); archive = backup.with_name(backup.stem+'_'+digest(old)[:12]+backup.suffix)
@@ -291,6 +339,9 @@ def main():
     s=sub.add_parser('setup'); s.add_argument('path',nargs='?')
     sub.add_parser('build'); sub.add_parser('refresh'); sub.add_parser('restore')
     s=sub.add_parser('install'); s.add_argument('--dry-run',action='store_true'); s.add_argument('--new-baseline',action='store_true')
+    s=sub.add_parser('startup',help='Manage the opt-in login updater')
+    group=s.add_mutually_exclusive_group(required=True)
+    group.add_argument('--enable',action='store_true'); group.add_argument('--disable',action='store_true'); group.add_argument('--run',action='store_true')
     a=p.parse_args()
     try:
         if a.command=='setup': setup(a.path)
@@ -298,6 +349,16 @@ def main():
         elif a.command=='refresh': build(True)
         elif a.command=='install': install(a.dry_run,a.new_baseline)
         elif a.command=='restore': restore()
+        elif a.command=='startup':
+            import startup
+            if a.enable:
+                target=Path(config()['localization_path'])
+                if not target.is_file(): raise ValueError(f'Configured localization file not found: {target}')
+                decode_localization(target.read_bytes())
+                startup.check_repository()
+                startup.enable()
+            elif a.disable: startup.disable()
+            elif not startup.run(): p.exit(1)
     except (OSError,ValueError,KeyError,TypeError) as e:
         p.exit(1,f'Error: {e}\n')
 

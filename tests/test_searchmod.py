@@ -46,14 +46,65 @@ class GeneratorTests(unittest.TestCase):
         for rows in [[],{},FIXTURE+FIXTURE]:
             with self.assertRaises(ValueError): m.generate(source(),rows)
         with self.assertRaises(ValueError): m.generate(b'not a localization',FIXTURE)
+    def test_description_fallback_and_localized_label(self):
+        tooltips = ('"lang"\n{\n"Language" "english"\n"Tokens"\n{\n'
+                    '"upgrade_missing_desc" "Low health <span>damage</span> {s:Amount}"\n'
+                    '"healamount_label" "Heal Amount"\n}\n}\n').encode()
+        rows=json.loads(json.dumps(FIXTURE))
+        record=rows[0]
+        record['properties']['HealAmount']={'value':'210','tooltip_section':'passive'}
+        output,report=m.generate(source(),rows,tooltips); t=tokens(output)
+        self.assertIn('Unknown Low health damage',t['upgrade_missing_search'])
+        self.assertNotIn('{s:Amount}',t['upgrade_missing_search'])
+        self.assertIn('upgrade_missing',report['unmatched'])
+        self.assertIn('upgrade_missing',report['fallback'])
+        self.assertIn('Unresolved template: {s:Amount}',report['issues']['upgrade_missing'])
+        self.assertIn('210 Heal Amount',t[record['class_name']+'_search'])
+    def test_respawn_delay_label(self):
+        record=json.loads(json.dumps(FIXTURE[0]))
+        record['class_name']='upgrade_personal_rejuvenator'
+        record['properties']['RespawnDelay']={'value':'5','postfix':'s','tooltip_section':'passive'}
+        output,_=m.generate(source([record]),[record])
+        self.assertIn('5s Respawn Delay',tokens(output)['upgrade_personal_rejuvenator_search'])
+    def test_unreleased_entries_are_expanded(self):
+        for key in ('upgrade_stackingdamageproc','upgrade_building_buster'):
+            record=json.loads(json.dumps(FIXTURE[0])); record['class_name']=key
+            raw=source(FIXTURE+[record]); original=tokens(raw)[key+'_search']
+            tooltips=('"lang"\n{\n"Language" "english"\n"Tokens"\n{\n'
+                      f'"{key}_desc" "Unreleased tooltip"\n}}\n}}\n').encode()
+            for state in (None, (False,False), (True,True)):
+                rows=json.loads(json.dumps(FIXTURE))
+                if state:
+                    record['shopable'],record['disabled']=state
+                    rows.append(record.copy())
+                output,report=m.generate(raw,rows,tooltips)
+                self.assertTrue(tokens(output)[key+'_search'].startswith(original+' '))
+                if state:
+                    self.assertIn(key,report['matched'])
+                else:
+                    self.assertIn(key,report['fallback'])
+                self.assertIn('upgrade_missing',report['unmatched'])
+    def test_existing_brawl_search_entries_are_expanded(self):
+        record=json.loads(json.dumps(FIXTURE[0]))
+        record['class_name']='upgrade_brawl_example'
+        record['shopable']=True; record['disabled']=False
+        record['shop_image']='https://example.test/items/brawl/example.png'
+        rows=FIXTURE+[record]; raw=source(rows); key=record['class_name']
+        output,report=m.generate(raw,rows)
+        self.assertTrue(tokens(output)[key+'_search'].startswith(tokens(raw)[key+'_search']+' '))
+        self.assertIn(key,report['matched'])
+        raw=raw.replace((f'\t\t"{key}_search" "{record["name"]} TEST_ALIAS"\r\n').encode(),b'')
+        output,report=m.generate(raw,rows)
+        self.assertNotIn(key+'_search',tokens(output))
+        self.assertIn(key,report['missing_search_keys'])
     def test_repository_snapshot(self):
-        raw=m.BASE.read_bytes(); rows=json.loads(m.DATA.read_bytes()); result,report=m.generate(raw,rows)
+        raw=m.BASE.read_bytes(); rows=json.loads(m.DATA.read_bytes()); result,report=m.generate(raw,rows,m.TOOLTIPS.read_bytes())
         self.assertEqual(result,m.OUT.read_bytes()); self.assertEqual(report,json.loads(m.REPORT.read_bytes()))
         self.assertGreater(len(report['matched']),100)
         a,b=tokens(raw),tokens(result)
         self.assertEqual(a.keys(),b.keys())
         for k,v in a.items():
-            if k not in {x+'_search' for x in report['matched']}: self.assertEqual(v,b[k])
+            if k not in {x+'_search' for x in report['matched']+report['fallback']}: self.assertEqual(v,b[k])
             else: self.assertTrue(b[k].startswith(v))
 
 class InstallTests(unittest.TestCase):
@@ -73,13 +124,13 @@ class InstallTests(unittest.TestCase):
                 m.restore(); self.assertEqual(target.read_bytes(),new)
     def test_refresh_mock(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d); base=root/'base.txt'; data=root/'items.json'; out=root/'out.txt'; report=root/'report.json'
-            base.write_bytes(m.BASE.read_bytes()); data.write_bytes(m.DATA.read_bytes()); old=data.read_bytes()
-            with patch.multiple(m,BASE=base,DATA=data,OUT=out,REPORT=report):
-                with patch.object(m,'download',side_effect=[base.read_bytes(),old]): m.build(True)
+            root=Path(d); base=root/'base.txt'; data=root/'items.json'; tooltips=root/'tooltips.txt'; out=root/'out.txt'; report=root/'report.json'
+            base.write_bytes(m.BASE.read_bytes()); data.write_bytes(m.DATA.read_bytes()); tooltips.write_bytes(m.TOOLTIPS.read_bytes()); old=data.read_bytes()
+            with patch.multiple(m,BASE=base,DATA=data,TOOLTIPS=tooltips,OUT=out,REPORT=report):
+                with patch.object(m,'download',side_effect=[base.read_bytes(),old,tooltips.read_bytes()]): m.build(True)
                 self.assertEqual(data.read_bytes(),old); self.assertTrue(out.exists())
                 previous=out.read_bytes()
-                with patch.object(m,'download',side_effect=[base.read_bytes(),b'[]']):
+                with patch.object(m,'download',side_effect=[base.read_bytes(),b'[]',tooltips.read_bytes()]):
                     with self.assertRaises(ValueError): m.build(True)
                 self.assertEqual(out.read_bytes(),previous); self.assertEqual(data.read_bytes(),old)
 

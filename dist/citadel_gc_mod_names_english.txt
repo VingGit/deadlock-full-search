@@ -148,9 +148,9 @@
 		"upgrade_rechargingbullets"				"Recharging Rush"
 		"upgrade_rechargingbullets_search"		"Recharging Rush RR 1600 +20% Max Ammo +10% Weapon Damage Dealing significant weapon damage replenishes a charge for each of your charged abilities. 200 Damage Threshold 25s 3.5s Time Frame"
 		"upgrade_stackingdamageproc"			"Hungering Blade"
-		"upgrade_stackingdamageproc_search"		"Hungering Blade HB"
+		"upgrade_stackingdamageproc_search"		"Hungering Blade HB Dealing damage to low health heroes deals bonus weapon damage. This effect stacks every time it procs, permanently increasing the bonus weapon damage."
 		"upgrade_building_buster"				"Explosive Demolition"
-		"upgrade_building_buster_search"		"Explosive Demolition ED XD"
+		"upgrade_building_buster_search"		"Explosive Demolition ED XD Throw a cluster of sticky explosives that explode for weapon damage after a long delay. If it hits a boss, it deals bonus weapon damage."
 
 		//-----------------------------------------------------------------------------
 		// Upgrades: Tech
@@ -330,7 +330,7 @@
 		"upgrade_damage_recycler"						"Leech"
 		"upgrade_damage_recycler_search"				"Leech 6400 +30% Spirit Lifesteal +30% Bullet Lifesteal +180 Bonus Health +12% Weapon Damage +12 Spirit Power Reduces the effect of enemy applied healing reduction. Upgrades From: Bullet Lifesteal Spirit Lifesteal"
 		"upgrade_personal_rejuvenator"					"Rebirth"
-		"upgrade_personal_rejuvenator_search"			"Rebirth 3200 Passive Respawns the hero at the spot they died."
+		"upgrade_personal_rejuvenator_search"			"Rebirth 3200 Passive Respawns the hero at the spot they died. 5s Respawn Delay"
 		"upgrade_phantom_strike"						"Phantom Strike"
 		"upgrade_phantom_strike_search"					"Phantom Strike PS 6400 +15% Weapon Damage +8 Spirit Power Active 35s Teleport to an enemy target and pull them to the ground. Dealing damage, Move speed reduction and Disarm. Disarm -40% Move Speed 75 Impact Damage 25m Cast Range 3s Debuff Duration"
 		"upgrade_rebirth"								"Soul Rebirth"
@@ -406,7 +406,7 @@
 		"upgrade_spellshield_search"				"Hexafoil Ward 3200 asdasd Label! Passive 12s Block the next spirit damage or Debuff, preventing its effects. Only regenerates outside of combat. +15% Spirit Resist"
 		"upgrade_spellshield/modifier_spellshield_buff"  "Hexafoil Ward"
 		"upgrade_heal_on_level"						"Patron's Healing"
-		"upgrade_heal_on_level_search"				"Patron's Healing 800 +2 Health Regen Passive When you receive a Boon, automatically heal."
+		"upgrade_heal_on_level_search"				"Patron's Healing 800 +2 Health Regen Passive When you receive a Boon, automatically heal. 210 Heal Amount"
 
 		//-----------------------------------------------------------------------------
 		// Upgrades: Street Brawl
