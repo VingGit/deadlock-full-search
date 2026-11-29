@@ -11,7 +11,7 @@ No DLLs, executable changes, Panorama scripts, mod loader or third-party Python 
 3. Accept the default Steam path, or paste the full path to `citadel_gc_mod_names_english.txt` or the Deadlock installation directory. Steam → Deadlock → Manage → Browse local files opens the latter.
 4. Launch the game and test the shop search.
 
-The setup saves the path in `config.local.json` (ignored by Git). The installer generates its output from your actual local localization file and the bundled API snapshot. It creates `citadel_gc_mod_names_english_backup.txt` beside the original. It does not replace the game file with the repository's entire localization file, so local non-search text and newer entries survive.
+The setup saves the path in `config.local.json` (ignored by Git). The installer generates its output from your actual local localization file and the most recently downloaded local API snapshot, or the bundled snapshot if none has been downloaded. It creates `citadel_gc_mod_names_english_backup.txt` beside the original. It does not replace the game file with the repository's entire localization file, so local non-search text and newer entries survive.
 
 The standard localization path relative to the installation directory is:
 
@@ -47,9 +47,9 @@ Automatic updates are **off by default**. After setup, enable the per-user **Dea
 py -3 searchmod.py startup --enable
 ```
 
-On Linux, use `python3` instead of `py -3`. To disable it, use the same command with `--disable`; `--run` performs one update immediately for troubleshooting. A Git checkout with a configured upstream branch, Git, and an existing configured game file are required. No Steam launch options or system-wide tasks are modified.
+On Linux, use `python3` instead of `py -3`. To disable it, use the same command with `--disable`; `--run` performs one update immediately for troubleshooting. An existing configured game file and an internet connection are required; Git is not needed. No Steam launch options or system-wide tasks are modified.
 
-At login, the updater runs `git pull --ff-only` and then runs the newly pulled installer. It refuses to pull if the repository has tracked or untracked changes, and refuses to install if Deadlock is running. A failed pull, non-fast-forward update, missing credentials or changed game file stops the update without overriding the installer's backup safeguards. Git authentication prompts are disabled. The result and errors are written to `startup.log` in the repository; Windows shows a console on failure, and Linux attempts a desktop notification if `notify-send` is available. If the updater fails, resolve the reported problem and run it manually again while the game is closed.
+At login, the updater downloads item data from the Deadlock API, validates it, and installs the search update. It does **not** download or execute program updates, invoke Git, or change tracked snapshots; update the program separately with a manual `git pull`. The downloaded data is saved in the Git-ignored `data/all items.local.json`, which subsequent installs prefer over the bundled data. Run `startup --run` to refresh it on demand. A failed download, incomplete data, a running game or a changed game file stops the update without overriding the installer's backup safeguards. The result and errors are written to `startup.log` in the repository; Windows shows a console on failure, and Linux attempts a desktop notification if `notify-send` is available. If the updater fails, resolve the reported problem and run it manually again while the game is closed.
 
 Windows uses the current user's Startup folder; Linux uses the XDG autostart directory and requires a desktop environment that honors it. The entry points to this checkout and Python executable, so disable it before moving the checkout or changing interpreters, then enable it again. Disabling only removes an unmodified entry belonging to this installation. Restoring the original localization does not disable login updates; disable them separately first.
 

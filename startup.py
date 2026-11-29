@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import csv
+from contextlib import redirect_stdout
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+
+import searchmod
 
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / 'startup.log'
@@ -82,7 +86,7 @@ def enable():
         path.unlink()
         raise
     print('Login updater enabled:', path)
-    print('It runs git pull --ff-only and installs the search update at login.')
+    print('It downloads item data and installs the search update at login.')
 
 
 def disable():
@@ -94,19 +98,6 @@ def disable():
         raise ValueError(f'Startup entry was changed or belongs to another installation: {path}')
     path.unlink()
     print('Login updater disabled:', path)
-
-
-def check_repository():
-    for args in (['rev-parse', '--show-toplevel'],
-                 ['rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}']):
-        try:
-            result = subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, timeout=30)
-        except subprocess.TimeoutExpired as error:
-            raise ValueError('Timed out while checking the Git repository') from error
-        if result.returncode:
-            raise ValueError(f'A Git checkout with an upstream branch is required: {result.stderr.strip()}')
-        if args[-1] == '--show-toplevel' and Path(result.stdout.strip()).resolve() != ROOT.resolve():
-            raise ValueError('The repository root must be the directory containing searchmod.py')
 
 
 def game_running():
@@ -131,23 +122,13 @@ def game_running():
 def update(log):
     if game_running():
         raise RuntimeError('Deadlock is running; close it before updating')
-    env = os.environ.copy()
-    env['GIT_TERMINAL_PROMPT'] = '0'
-    env['GCM_INTERACTIVE'] = 'Never'
-    status = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=normal'],
-                            cwd=ROOT, env=env, capture_output=True, text=True, timeout=30)
-    if status.returncode:
-        raise RuntimeError(f'Cannot inspect repository: {status.stderr.strip()}')
-    if status.stdout:
-        raise RuntimeError('Repository has local changes; refusing to pull or install')
-    print('Pulling repository updates...', file=log, flush=True)
-    subprocess.run(['git', 'pull', '--ff-only'], cwd=ROOT, env=env, check=True,
-                   stdout=log, stderr=subprocess.STDOUT, timeout=120)
+    print('Downloading item data...', file=log, flush=True)
+    rows = json.loads(searchmod.download(searchmod.API))
     if game_running():
         raise RuntimeError('Deadlock started during the update; refusing to install')
     print('Installing updated search...', file=log, flush=True)
-    subprocess.run([sys.executable, str(ROOT / 'searchmod.py'), 'install'],
-                   cwd=ROOT, env=env, check=True, stdout=log, stderr=subprocess.STDOUT, timeout=120)
+    with redirect_stdout(log):
+        searchmod.install(fresh_rows=rows)
     print('Update complete.', file=log, flush=True)
 
 
@@ -155,7 +136,7 @@ def run():
     with LOG.open('w', encoding='utf-8') as log:
         try:
             update(log)
-        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
             print(f'Update failed: {error}', file=log, flush=True)
             print(f'Deadlock Full Search update failed: {error}. See {LOG}', file=sys.stderr)
             notifier = shutil.which('notify-send') if sys.platform.startswith('linux') else None

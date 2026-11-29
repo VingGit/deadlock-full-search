@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 NAME = 'citadel_gc_mod_names_english.txt'
 DATA = ROOT / 'data' / 'all items.json'
+LOCAL_DATA = ROOT / 'data' / 'all items.local.json'
 BASE = ROOT / 'data' / NAME
 TOOLTIPS = ROOT / 'data' / 'citadel_mods_english.txt'
 TOOLTIP_NAME = 'citadel_mods_english.txt'
@@ -255,16 +256,19 @@ def download(url):
     if len(content)>64*1024*1024: raise ValueError('Download too large')
     return content
 
+def validate_refresh(old_rows, rows, report):
+    old = index_records(old_rows)
+    new = index_records(rows)
+    if len(new) < len(old)*0.75 or len(report['matched']) < len(old)*0.4:
+        raise ValueError('Unexpectedly incomplete upstream snapshot; refusing refresh')
+
 def build(refresh=False):
     raw = download(UPSTREAM) if refresh else BASE.read_bytes()
     rows = json.loads(download(API) if refresh else DATA.read_bytes())
     tooltip_raw = download(UPSTREAM_TOOLTIPS) if refresh else TOOLTIPS.read_bytes()
     result, report = generate(raw,rows,tooltip_raw)
     if refresh:
-        old = index_records(json.loads(DATA.read_bytes()))
-        new = index_records(rows)
-        if len(new) < len(old)*0.75 or len(report['matched']) < len(old)*0.4:
-            raise ValueError('Unexpectedly incomplete upstream snapshot; refusing refresh')
+        validate_refresh(json.loads(DATA.read_bytes()),rows,report)
         # Canonicalize only on a real semantic change, ignoring ordering of records.
         sort_rows = lambda rs: sorted(rs, key=lambda x:(x.get('type',''),x.get('class_name',''),x.get('id',0)))
         if sort_rows(rows) != sort_rows(json.loads(DATA.read_bytes())): atomic(DATA,json_bytes(sort_rows(rows)))
@@ -301,7 +305,7 @@ def setup(path=None):
     atomic(CONFIG,json_bytes({'localization_path':str(target),'last_applied_sha256':None,'items_file':str(DATA.relative_to(ROOT)),'api_url':API}))
     print('Configured:', target)
 
-def install(dry=False, new_baseline=False):
+def install(dry=False, new_baseline=False, fresh_rows=None):
     cfg = config(); target = Path(cfg['localization_path']); backup = backup_for(target)
     current = target.read_bytes(); baseline = current
     if backup.exists():
@@ -317,8 +321,14 @@ def install(dry=False, new_baseline=False):
     else:
         print('Warning: local tooltip localization not found; using bundled snapshot.')
         tooltip_raw = TOOLTIPS.read_bytes()
-    result, report = generate(baseline,json.loads(DATA.read_bytes()),tooltip_raw); summary(report)
+    data_path = LOCAL_DATA if LOCAL_DATA.exists() else DATA
+    old_rows = json.loads(data_path.read_bytes())
+    rows = old_rows if fresh_rows is None else fresh_rows
+    result, report = generate(baseline,rows,tooltip_raw)
+    if fresh_rows is not None: validate_refresh(old_rows,rows,report)
+    summary(report)
     if dry: print('Dry run: no files changed.'); return
+    if fresh_rows is not None: atomic(LOCAL_DATA,json_bytes(rows))
     if backup.exists() and backup.read_bytes() != baseline:
         old = backup.read_bytes(); archive = backup.with_name(backup.stem+'_'+digest(old)[:12]+backup.suffix)
         atomic(archive,old)
@@ -355,7 +365,6 @@ def main():
                 target=Path(config()['localization_path'])
                 if not target.is_file(): raise ValueError(f'Configured localization file not found: {target}')
                 decode_localization(target.read_bytes())
-                startup.check_repository()
                 startup.enable()
             elif a.disable: startup.disable()
             elif not startup.run(): p.exit(1)

@@ -111,7 +111,7 @@ class InstallTests(unittest.TestCase):
     def test_install_restore_and_update(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d); target=root/m.NAME; target.write_bytes(source()); cfg=root/'config.json'; backup=m.backup_for(target)
-            with patch.object(m,'CONFIG',cfg):
+            with patch.multiple(m,CONFIG=cfg,LOCAL_DATA=root/'items.local.json'):
                 m.setup(str(target)); m.install(dry=True); self.assertFalse(backup.exists())
                 m.install(); first=target.read_bytes(); self.assertEqual(backup.read_bytes(),source())
                 m.setup(str(target)); m.install(); self.assertEqual(target.read_bytes(),first)
