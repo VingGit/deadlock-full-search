@@ -8909,7 +8909,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -24119,7 +24119,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "14"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -24363,10 +24363,6 @@
           {
             "bonus": "2",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "14",
-            "name": "AbilityCooldownBetweenCharge"
           }
         ]
       }
@@ -33652,7 +33648,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "0.1"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -33819,10 +33815,6 @@
           {
             "bonus": "3",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "0.1",
-            "name": "AbilityCooldownBetweenCharge"
           },
           {
             "bonus": 0.45,
@@ -36760,7 +36752,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -36770,7 +36762,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -36944,7 +36936,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -36954,7 +36946,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -37128,7 +37120,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -37138,7 +37130,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -37312,7 +37304,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -37322,7 +37314,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -37496,7 +37488,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -37506,7 +37498,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -37680,7 +37672,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -37690,7 +37682,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -37864,7 +37856,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -37874,7 +37866,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38045,7 +38037,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38055,7 +38047,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38229,7 +38221,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38239,7 +38231,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38413,7 +38405,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38423,7 +38415,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38597,7 +38589,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38607,7 +38599,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38781,7 +38773,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38791,7 +38783,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -38965,7 +38957,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -38975,7 +38967,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -39149,7 +39141,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -39159,7 +39151,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -39333,7 +39325,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -39343,7 +39335,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -39517,7 +39509,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -39527,7 +39519,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -39701,7 +39693,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -39711,7 +39703,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -39885,7 +39877,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -39895,7 +39887,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40069,7 +40061,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -40079,7 +40071,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40253,7 +40245,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -40263,7 +40255,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40437,7 +40429,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -40447,7 +40439,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40622,7 +40614,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -40632,7 +40624,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40806,7 +40798,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -40816,7 +40808,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -40990,7 +40982,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41000,7 +40992,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -41174,7 +41166,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41184,7 +41176,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -41358,7 +41350,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41368,7 +41360,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -41542,7 +41534,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41552,7 +41544,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -41726,7 +41718,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41736,7 +41728,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -41910,7 +41902,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -41920,7 +41912,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -42094,7 +42086,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -42104,7 +42096,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -42278,7 +42270,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -42288,7 +42280,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -42462,7 +42454,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -42472,7 +42464,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -42646,7 +42638,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -42656,7 +42648,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -42830,7 +42822,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -42840,7 +42832,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43014,7 +43006,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43024,7 +43016,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43198,7 +43190,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43208,7 +43200,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43382,7 +43374,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43392,7 +43384,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43566,7 +43558,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43576,7 +43568,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43750,7 +43742,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43760,7 +43752,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -43934,7 +43926,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -43944,7 +43936,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -44118,7 +44110,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -44128,7 +44120,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -44302,7 +44294,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -44312,7 +44304,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -44486,7 +44478,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -44496,7 +44488,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -44670,7 +44662,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -44680,7 +44672,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -44854,7 +44846,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -44864,7 +44856,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -48816,7 +48808,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -49379,7 +49371,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -53018,7 +53010,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -56059,7 +56051,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "3"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -56329,10 +56321,6 @@
           {
             "bonus": "1",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "3",
-            "name": "AbilityCooldownBetweenCharge"
           }
         ]
       }
@@ -60793,7 +60781,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -64328,7 +64316,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "7"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -64543,10 +64531,6 @@
           {
             "bonus": "2",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "7",
-            "name": "AbilityCooldownBetweenCharge"
           }
         ]
       },
@@ -74232,7 +74216,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -84715,7 +84699,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "2"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -84932,10 +84916,6 @@
           {
             "bonus": "3",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "2",
-            "name": "AbilityCooldownBetweenCharge"
           }
         ]
       }
@@ -86223,7 +86203,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "5"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -86425,10 +86405,6 @@
           {
             "bonus": "2",
             "name": "AbilityCharges"
-          },
-          {
-            "bonus": "5",
-            "name": "AbilityCooldownBetweenCharge"
           }
         ]
       }
@@ -91633,7 +91609,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -91643,7 +91619,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -91817,7 +91793,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -91827,7 +91803,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92001,7 +91977,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92011,7 +91987,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92182,7 +92158,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92192,7 +92168,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92366,7 +92342,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92376,7 +92352,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92550,7 +92526,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92560,7 +92536,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92734,7 +92710,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92744,7 +92720,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -92920,7 +92896,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -92930,7 +92906,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -93104,7 +93080,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -93114,7 +93090,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -93288,7 +93264,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -93298,7 +93274,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -93472,7 +93448,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -93482,7 +93458,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -93656,7 +93632,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -93666,7 +93642,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94078,7 +94054,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -94088,7 +94064,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94262,7 +94238,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -94272,7 +94248,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94446,7 +94422,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -94456,7 +94432,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94630,7 +94606,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -94640,7 +94616,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94814,7 +94790,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -94824,7 +94800,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -94998,7 +94974,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -95008,7 +94984,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -95182,7 +95158,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -95192,7 +95168,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -118291,7 +118267,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -118300,7 +118276,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -119406,7 +119382,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -119415,7 +119391,7 @@
           "class_name": "scale_function_ability_recharge_time",
           "subclass_name": "scale_function_ability_recharge_time"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -149478,7 +149454,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -149488,7 +149464,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -176058,7 +176034,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -176068,7 +176044,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -195943,7 +195919,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -195953,7 +195929,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -197400,7 +197376,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -197410,7 +197386,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -202901,7 +202877,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -202911,7 +202887,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -204776,7 +204752,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -204786,7 +204762,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -205020,7 +204996,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -205030,7 +205006,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -208790,7 +208766,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "charge_cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/recharge.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -208800,7 +208776,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
@@ -210032,7 +210008,7 @@
       "AbilityCooldownBetweenCharge": {
         "can_set_token_override": true,
         "css_class": "cooldown",
-        "disable_value": "0",
+        "disable_value": "-1.0",
         "icon": "https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg",
         "label": "Charge Delay",
         "postfix": "s",
@@ -210042,7 +210018,7 @@
           "specific_stat_scale_type": "ETechCooldownBetweenChargeUses",
           "subclass_name": "AbilityCooldownBetweenCharge_scale_function"
         },
-        "value": "0"
+        "value": "-1.0"
       },
       "AbilityDuration": {
         "can_set_token_override": true,
